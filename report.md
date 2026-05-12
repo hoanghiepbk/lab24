@@ -8,7 +8,7 @@
 | **Lab**         | Day 24 — Full Evaluation & Guardrail System  |
 | **Ngày nộp**    | 2026-05-12                                   |
 | **Repo**        | `lab24-eval-guardrails/`                     |
-| **Demo video**  |        |
+| **Demo video**  |        đã commit lên git repo                |
 
 ---
 

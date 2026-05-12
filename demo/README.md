@@ -25,4 +25,4 @@ Bonus: 30-second walk-through of `phase-d/blueprint.md` SLO table + cost model.
       to this directory (file size < 90 MB; otherwise use external link)
 - [ ] Replace placeholder link in top-level `README.md`
 
-**Demo link:** ``
+**Demo link:** `đã commit file demo-video lên git repo `
