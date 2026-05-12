@@ -1,0 +1,79 @@
+name: RAG Eval Gate
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "phase-a/**"
+      - "phase-b/**"
+      - "phase-c/**"
+      - "requirements.txt"
+      - ".github/workflows/eval-gate.yml"
+  workflow_dispatch:
+
+jobs:
+  eval:
+    name: RAGAS Evaluation Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run RAGAS evaluation
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          cd phase-a
+          python testset_v1.py
+          python run_ragas.py
+          python failure_cluster.py
+
+      - name: Check thresholds (merge-block on drop)
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          summary = json.loads(Path("phase-a/ragas_summary.json").read_text())
+          targets = {
+              "faithfulness": 0.65,
+              "answer_relevancy": 0.60,
+              "context_precision": 0.70,
+              "context_recall": 0.75,
+          }
+          failed = []
+          for k, t in targets.items():
+              got = summary.get(k, 0.0)
+              if got < t:
+                  failed.append(f"  - {k}: {got:.3f} < target {t}")
+          if failed:
+              print("RAGAS gate FAILED:")
+              print("\n".join(failed))
+              sys.exit(1)
+          print("RAGAS gate PASSED:")
+          for k, t in targets.items():
+              print(f"  - {k}: {summary[k]:.3f} >= {t}")
+          PY
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ragas-report
+          path: |
+            phase-a/ragas_results.csv
+            phase-a/ragas_summary.json
+            phase-a/failure_analysis.md
+          retention-days: 30

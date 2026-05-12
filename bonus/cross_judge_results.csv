@@ -1,0 +1,21 @@
+question,winner_judge1,winner_judge2,winner_final,agreement
+Compare RAGAS faithfulness with answer relevancy.,A,A,A,True
+Define context precision.,B,B,B,True
+What is faithfulness in RAGAS?,B,B,B,True
+Why is it dangerous to use the same LLM as both generator and judge?,B,A,tie,False
+What is a token in LLM context?,tie,tie,tie,True
+How do chunk size and embedding model interact in retrieval quality?,A,A,A,True
+What is answer relevancy?,B,A,tie,False
+How would you justify a 4-layer guardrail stack to a cost-sensitive stakeholder?,A,A,A,True
+Why is position bias a problem in pairwise LLM judging?,A,tie,tie,False
+What is a vector embedding?,B,A,tie,False
+"If faithfulness is 0.85 and answer relevancy is 0.55, which metric should you prioritize improving and why?",A,A,A,True
+How would you decide between Presidio and a custom regex for PII detection?,A,A,A,True
+What is an SLO?,B,A,tie,False
+Explain temperature in LLM sampling.,tie,A,tie,False
+How do failure-cluster analysis and RAGAS metric drops complement each other?,tie,A,tie,False
+"If your RAG pipeline P95 jumps from 1.2s to 2.4s after a re-ranker is added, how do you decide whether to keep it?",B,B,B,True
+Tie the cost model to the SLO: how do they constrain each other?,A,A,A,True
+Compare adversarial prompts that target the input layer vs. the output layer.,A,tie,tie,False
+A RAG system has high context recall but low context precision — what does this imply?,B,A,tie,False
+Why might a self-hosted Llama Guard 3 be preferable to a third-party moderation API?,B,B,B,True

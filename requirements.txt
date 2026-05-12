@@ -1,0 +1,36 @@
+# Lab 24 — Full Evaluation & Guardrail System
+# Pinned per acceptance criteria (CI gate requires deterministic versions).
+
+# Core
+python>=3.10,<3.13           # informational only — controlled in CI via setup-python
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.4.2
+
+# Phase A — RAGAS
+ragas==0.1.21
+datasets==2.19.0
+langchain==0.2.5
+langchain-community==0.2.5
+langchain-openai==0.1.8
+
+# Phase B — LLM-as-Judge (uses langchain-openai above)
+# (no extra deps)
+
+# Phase C — Guardrails
+presidio-analyzer==2.2.354
+presidio-anonymizer==2.2.354
+spacy==3.7.4
+# Optional self-hosted Llama Guard 3 (Option A) — un-comment if you have a GPU:
+# torch==2.3.0
+# transformers==4.41.2
+# accelerate==0.30.1
+requests==2.32.3   # API path (Option B / Groq)
+
+# Notebook
+jupyter==1.0.0
+ipykernel==6.29.4
+
+# Linting / dev (optional)
+yamllint==1.35.1
+pytest==8.2.2

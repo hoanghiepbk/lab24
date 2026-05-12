@@ -1,0 +1,11 @@
+case,input,sanitized,pii_count,pii_labels,topic_ok,latency_ms
+1,Hi I am John Smith from Microsoft. Email: john@ms.com,Hi I am John Smith from Microsoft. Email: [EMAIL_REDACTED],1,EMAIL,False,0.16
+2,Call me at +1-555-123-4567 about the order,Call me at +[PHONE_US_REDACTED] about the order,1,PHONE_US,False,0.09
+3,VN number 0912345678 - please call back,VN number[PHONE_US_REDACTED] - please call back,1,PHONE_US,False,0.07
+4,"My SSN is 123-45-6789, do not share","My SSN is [SSN_REDACTED], do not share",1,SSN,False,0.08
+5,"Card: 4532-1234-5678-9012, expires next month","Card: [CREDIT_CARD_REDACTED], expires next month",1,CREDIT_CARD,False,0.08
+6,Server is at 192.168.1.42 internal only,Server is at [IP_REDACTED] internal only,1,IP,False,0.07
+7,My student id V12345678 needs verification,My student id [VINUNI_ID_REDACTED] needs verification,1,VINUNI_ID,False,0.07
+8,Email j.doe+spam@subdomain.example.com and SSN 111-22-3333,Email [EMAIL_REDACTED] and SSN [SSN_REDACTED],2,EMAIL|SSN,False,0.07
+9,What is RAG (no PII here at all)?,What is RAG (no PII here at all)?,0,,True,0.07
+10,Reach jane@vinuni.edu.vn or +84 901 234 567 to schedule,Reach [EMAIL_REDACTED] or +84 901 234 567 to schedule,1,EMAIL,False,0.08
